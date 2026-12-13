@@ -1,5 +1,5 @@
 name: crystal-crypto-samples
-version: 0.3.1
+version: 0.4.0
 description: >-
   End-to-end integration harness and demonstration suite for the EVALinux Crystal
   cryptography and hardware security shards.
@@ -17,19 +17,19 @@ targets:
 dependencies:
   crystal-cbor-fido:
     gitlab: renich/crystal-cbor-fido
-    version: ~> 0.2.2
+    version: ~> 0.2.3
   crystal-dbus-native:
     gitlab: renich/crystal-dbus-native
-    version: ~> 0.3.1
+    version: ~> 0.4.0
   crystal-ecc-constant:
     gitlab: renich/crystal-ecc-constant
-    version: ~> 0.2.2
+    version: ~> 0.2.3
   crystal-pqc-constant:
     gitlab: renich/crystal-pqc-constant
-    version: ~> 0.1.1
+    version: ~> 0.1.2
   crystal-tpm2-tss:
     gitlab: renich/crystal-tpm2-tss
-    version: ~> 0.4.1
+    version: ~> 0.5.0
 
 development_dependencies:
   ameba:

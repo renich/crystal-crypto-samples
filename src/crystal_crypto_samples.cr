@@ -11,7 +11,7 @@ require "./crystal_crypto_samples/ctap2_dbus_ceremony"
 # Crystal cryptographic library suite.
 module CrystalCryptoSamples
   # Current version of the `crystal-crypto-samples` integration suite.
-  VERSION = "0.3.1"
+  VERSION = "0.4.0"
 
   # Executes all seven cryptographic integration demonstrations and writes
   # structured status output to *io*.
@@ -107,7 +107,12 @@ module CrystalCryptoSamples
     io.puts "FIDO2 ECDSA P-256 signature & verification (r: #{sig.r.size}B, s: #{sig.s.size}B): " \
             "#{verified ? "SUCCESS" : "FAILED"}"
 
-    run_tpm2_encryption_demo(io, credential.auth_value)
+    begin
+      run_tpm2_encryption_demo(io, credential.auth_value)
+    ensure
+      credential.dispose
+      credential_manager.dispose
+    end
   end
 
   # Demonstrates NIST FIPS 203 ML-KEM-768 key encapsulation and NIST FIPS 204
@@ -167,20 +172,28 @@ module CrystalCryptoSamples
   end
 
   private def self.run_tpm2_encryption_demo(io : IO, payload : Bytes) : Nil
-    session = Crystal::Tpm2::Tss::Session.new(
-      0x0200_0000_u32, 0_u8, Crystal::Tpm2::Tss::TPM2::Algorithms::SHA256
-    )
-    session.session_key = Bytes.new(32, 0x01_u8)
-    session.update_nonce_tpm(Bytes.new(32, 0x02_u8))
-    session.nonce_caller = Bytes.new(32, 0x03_u8)
+    key, nonce_c, nonce_t = Bytes.new(32, 0x01_u8), Bytes.new(32, 0x03_u8), Bytes.new(32, 0x02_u8)
+    sender = build_demo_session(key.dup, nonce_c, nonce_t)
+    receiver = build_demo_session(key.dup, nonce_t, nonce_c)
+    begin
+      xor_dec = Crystal::Tpm2::Tss::ParameterEncryption.decrypt(
+        Crystal::Tpm2::Tss::ParameterEncryption.encrypt(payload, sender, "XOR"), receiver, "XOR")
+      io.puts "KDFa XOR Parameter Encryption roundtrip: #{xor_dec == payload ? "SUCCESS" : "FAILED"}"
+      aes_dec = Crystal::Tpm2::Tss::ParameterEncryption.decrypt(
+        Crystal::Tpm2::Tss::ParameterEncryption.encrypt(payload, sender, "AES-CFB"), receiver, "AES-CFB")
+      io.puts "KDFa AES-128-CFB Parameter Encryption roundtrip: #{aes_dec == payload ? "SUCCESS" : "FAILED"}"
+    ensure
+      sender.dispose
+      receiver.dispose
+    end
+  end
 
-    xor_enc = Crystal::Tpm2::Tss::ParameterEncryption.encrypt(payload, session, "XOR")
-    xor_dec = Crystal::Tpm2::Tss::ParameterEncryption.decrypt(xor_enc, session, "XOR")
-    io.puts "KDFa XOR Parameter Encryption roundtrip: #{xor_dec == payload ? "SUCCESS" : "FAILED"}"
-
-    aes_enc = Crystal::Tpm2::Tss::ParameterEncryption.encrypt(payload, session, "AES-CFB")
-    aes_dec = Crystal::Tpm2::Tss::ParameterEncryption.decrypt(aes_enc, session, "AES-CFB")
-    io.puts "KDFa AES-128-CFB Parameter Encryption roundtrip: #{aes_dec == payload ? "SUCCESS" : "FAILED"}"
+  private def self.build_demo_session(key : Bytes, caller_nonce : Bytes, tpm_nonce : Bytes)
+    Crystal::Tpm2::Tss::Session.new(0x0200_0000_u32, 0_u8, Crystal::Tpm2::Tss::TPM2::Algorithms::SHA256).tap do |sess|
+      sess.session_key = key
+      sess.nonce_caller = caller_nonce
+      sess.update_nonce_tpm(tpm_nonce)
+    end
   end
 
   private def self.run_ml_kem_demo(io : IO) : Nil

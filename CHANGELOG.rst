@@ -10,6 +10,27 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 [Unreleased]
 ============
 
+[0.4.0] - 2026-12-13
+====================
+
+.. rubric:: Added
+
+- Added ``make pages`` Sphinx ``dirhtml`` and Crystal API portal assembly with ``html_copy_source = False`` and zero ``.rst``, ``.rst.txt``, or ``conf.py`` leakage, fulfilling ``[FUNC-009]`` and ``[TECH-009]``.
+- Added Phase 3 specifications, ``ADR-003``, roadmap, and D2 diagrams under ``docs/``.
+
+.. rubric:: Changed
+
+- Migrated ``containers/Containerfile`` Stage 1 to static ``musl`` compilation on ``docker.io/crystallang/crystal:1.22.3-alpine`` and Stage 2 to distroless ``quay.io/hummingbird/static:latest`` running as non-root UID and GID ``65532``, fulfilling ``[FUNC-008]`` and ``[TECH-008]``.
+- Aligned ``containers/crystal-crypto-samples.container`` Quadlet and ``containers/GNUmakefile`` ``run`` target to ``keep-id:uid=65532,gid=65532`` with bounded ``/tmp`` ``tmpfs`` isolation.
+- Pinned ``.gitlab-ci.yml`` to ``crystallang/crystal:1.22.3-alpine`` and deployed rendered HTML via ``make pages``.
+- Standardized ``GNUmakefile`` to GNU Coding Standards with build-only default ``make``, separated ``check``/``lint``/``doc-check`` targets, ``install-strip``, and POSIX ``/bin/sh`` in ``docs/GNUmakefile``.
+- Updated shard dependencies to ``crystal-cbor-fido`` ``~> 0.2.3``, ``crystal-dbus-native`` ``~> 0.4.0``, ``crystal-ecc-constant`` ``~> 0.2.3``, ``crystal-pqc-constant`` ``~> 0.1.2``, ``crystal-tpm2-tss`` ``~> 0.5.0``, ``ameba`` ``~> 1.7.0``, and ``flaw`` ``~> 0.1.0``.
+
+.. rubric:: Fixed
+
+- Updated ``run_tpm2_encryption_demo`` to use directional sender and receiver ``Session`` nonces matching TCG TPM 2.0 Part 1 Section 21.2 in ``crystal-tpm2-tss`` ``v0.5.0`` and dispose TPM sessions and credentials in ``ensure``.
+- Fixed ``bin/flaw`` build entrypoint in ``GNUmakefile`` from ``lib/flaw/src/cli.cr`` to ``lib/flaw/src/main.cr`` so SAST scanning executes properly.
+
 [0.3.1] - 2026-10-18
 ====================
 

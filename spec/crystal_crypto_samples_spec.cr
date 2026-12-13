@@ -2,8 +2,8 @@ require "./spec_helper"
 
 # Verifies [FUNC-001]..[FUNC-007] / [TECH-001]..[TECH-007]
 describe CrystalCryptoSamples do
-  it "defines VERSION 0.3.1" do
-    CrystalCryptoSamples::VERSION.should eq("0.3.1")
+  it "defines VERSION 0.4.0" do
+    CrystalCryptoSamples::VERSION.should eq("0.4.0")
   end
 
   # Verifies [FUNC-001] / [TECH-001]
