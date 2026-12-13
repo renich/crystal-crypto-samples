@@ -2,7 +2,7 @@
 Functional Specifications
 =========================
 
-This section defines the deterministic functional requirements ``[FUNC-001]`` through ``[FUNC-007]`` for ``crystal-crypto-samples`` across Phase 1 ``v0.3.0`` and Phase 2 ``v0.3.1``.
+This section defines the deterministic functional requirements ``[FUNC-001]`` through ``[FUNC-009]`` for ``crystal-crypto-samples`` across Phase 1 ``v0.3.0``, Phase 2 ``v0.3.1``, and Phase 3 ``v0.4.0``.
 
 Traceability Matrix Summary
 ---------------------------
@@ -37,12 +37,20 @@ Traceability Matrix Summary
      - ``v0.3.0``
    * - ``[FUNC-006]``
      - Hybrid Classical and Post-Quantum Cryptographic Ceremony
-     - ``[TECH-005]``, ``[TECH-006]``
+     - ``[TECH-004]``, ``[TECH-005]``, ``[TECH-006]``
      - ``v0.3.1``
    * - ``[FUNC-007]``
      - End-to-End D-Bus CTAP2 Authenticator Ceremony and Rootless Podman Packaging
-     - ``[TECH-005]``, ``[TECH-007]``
+     - ``[TECH-004]``, ``[TECH-005]``, ``[TECH-007]``
      - ``v0.3.1``
+   * - ``[FUNC-008]``
+     - Alpine 1.22.3 Static Musl Builder, Distroless Project Hummingbird Runtime Image, and Quadlet UID 65532 Alignment
+     - ``[TECH-005]``, ``[TECH-008]``
+     - ``v0.4.0``
+   * - ``[FUNC-009]``
+     - Reproducible Alpine 1.22.3 CI and Rendered Documentation Portal
+     - ``[TECH-009]``
+     - ``v0.4.0``
 
 .. toctree::
    :maxdepth: 2

@@ -1,0 +1,64 @@
+direction: right
+
+vars: {
+  d2-config: {
+    layout-engine: dagre
+    theme: 4
+    pad: 40
+    center: true
+  }
+}
+
+classes: {
+  upstream_done: {
+    shape: rectangle
+    style: {
+      stroke: "#10B981"
+      stroke-width: 2
+      border-radius: 6
+      fill: "#DCFCE7"
+      font-color: "#064E3B"
+    }
+  }
+  milestone_container: {
+    style: {
+      stroke: "#4F46E5"
+      stroke-width: 2
+      border-radius: 8
+      fill: "#EEF2FF"
+    }
+  }
+  task_planned: {
+    shape: rectangle
+    style: {
+      stroke: "#6366F1"
+      stroke-width: 2
+      border-radius: 6
+      fill: "#E0E7FF"
+      font-color: "#1E1B4B"
+    }
+  }
+}
+
+p2_t204: "Phase 2 TASK-204 [Done]\nRootless Podman Quadlet Baseline [v0.3.1]" {
+  class: upstream_done
+}
+
+m3_1: "Milestone 3.1: Alpine Musl Static Build & Distroless Hummingbird Runtime" {
+  class: milestone_container
+
+  t301: "TASK-301 [Planned]\nAlpine 1.22.3 Static Musl Builder,\nDistroless Hummingbird, Quadlet & Makefile UID 65532\nFulfills: [FUNC-008], [TECH-005], [TECH-008]" {
+    class: task_planned
+  }
+}
+
+m3_2: "Milestone 3.2: Reproducible Alpine 1.22.3 CI & Strict Documentation Portal" {
+  class: milestone_container
+
+  t302: "TASK-302 [Planned]\nPinned Alpine 1.22.3 CI &\nStrict Sphinx Pages Portal\nFulfills: [FUNC-009], [TECH-009]" {
+    class: task_planned
+  }
+}
+
+p2_t204 -> m3_1.t301: "Unblocks"
+m3_1.t301 -> m3_2.t302: "Critical Path"

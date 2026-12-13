@@ -20,16 +20,16 @@ Documentation Architecture
      - Cross-shard integration vision, ecosystem validation goals, and user personas.
      - :doc:`Business Specifications <business/spec>`
    * - **Functional Specifications**
-     - Requirements ``[FUNC-001]``..``[FUNC-007]`` covering all five shard demonstrations and Phase 2 hybrid ceremonies.
+     - Requirements ``[FUNC-001]``..``[FUNC-009]`` covering all five shard demonstrations, Phase 2 hybrid ceremonies, and Phase 3 distroless hardening.
      - :doc:`Functional Specifications <functional/spec>`
    * - **Technical Architecture**
-     - Specifications ``[TECH-001]``..``[TECH-007]``, D2 topology, coding standards, threat model, and release protocol.
+     - Specifications ``[TECH-001]``..``[TECH-009]``, D2 topology, coding standards, threat model, and release protocol.
      - :doc:`Technical Architecture <technical/spec>`
    * - **Architecture Decisions**
      - Immutable Architecture Decision Records and trade-off analyses.
      - :doc:`Architecture Decisions <adrs/index>`
    * - **Project Roadmap**
-     - Sequenced phase milestones, ``TASK-101``..``TASK-204`` critical paths, and verification audits.
+     - Sequenced phase milestones, ``TASK-101``..``TASK-302`` critical paths, and verification audits.
      - :doc:`Project Roadmap <project/roadmap>`
    * - **User Guides**
      - Installation, build targets, and CLI execution guide.

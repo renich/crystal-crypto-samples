@@ -3,7 +3,7 @@ direction: right
 vars: {
   d2-config: {
     layout-engine: dagre
-    theme-id: 4
+    theme: 4
     pad: 40
     center: true
   }
@@ -68,3 +68,18 @@ phase2: "Phase 2: Hybrid Classical-PQC Ceremonies\nStatus: Completed [v0.3.1]" {
 }
 
 phase1 -> phase2: "Baseline v0.3.0 Gate Passed"
+
+phase3: "Phase 3: Distroless Runtime & CI Hardening\nStatus: Planned [v0.4.0]" {
+  class: planned_phase
+
+  m3_1: "Milestone 3.1: Alpine Musl Static Build\n& Distroless Hummingbird UID 65532\n[FUNC-008], [TECH-005], [TECH-008]" {
+    class: milestone_box
+  }
+  m3_2: "Milestone 3.2: Pinned Alpine 1.22.3 CI\n& Strict Sphinx Pages Portal\n[FUNC-009], [TECH-009]" {
+    class: milestone_box
+  }
+
+  m3_1 -> m3_2: "Unblocks"
+}
+
+phase2 -> phase3: "TASK-204 & v0.3.1 Gate Passed"
