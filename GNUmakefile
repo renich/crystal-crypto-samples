@@ -39,8 +39,8 @@ bin/ameba: | lib bin
 	fi
 
 bin/flaw: | lib bin
-	@if [ ! -x $@ ] && [ -f lib/flaw/src/cli.cr ]; then \
-		$(CRYSTAL) build lib/flaw/src/cli.cr -o $@; \
+	@if [ ! -x $@ ] && [ -f lib/flaw/src/main.cr ]; then \
+		$(CRYSTAL) build lib/flaw/src/main.cr -o $@; \
 	fi
 
 bin/crystal-crypto-samples: $(SRCS) | lib bin

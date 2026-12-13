@@ -1,11 +1,13 @@
 name: crystal-crypto-samples
 version: 0.3.1
+description: >-
+  End-to-end integration harness and demonstration suite for the EVALinux Crystal
+  cryptography and hardware security shards.
 
 authors:
-  - Rénich Bon Ćirić <renich@woralelandia.com>
+  - Rénich Bon Ćirić <renich@evalinux.com>
 
-crystal: '>= 1.21.0'
-
+crystal: ">= 1.21.0"
 license: GPL-3.0-or-later
 
 targets:
@@ -32,5 +34,7 @@ dependencies:
 development_dependencies:
   ameba:
     github: crystal-ameba/ameba
+    version: ~> 1.7.0
   flaw:
     github: kdairatchi/flaw
+    version: ~> 0.1.0
