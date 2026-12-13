@@ -10,23 +10,13 @@ vars: {
 }
 
 classes: {
-  completed_phase: {
+  phase_done: {
     shape: step
     style: {
       stroke: "#059669"
       stroke-width: 2
       fill: "#ECFDF5"
       font-color: "#065F46"
-      bold: true
-    }
-  }
-  planned_phase: {
-    shape: step
-    style: {
-      stroke: "#4F46E5"
-      stroke-width: 2
-      fill: "#EEF2FF"
-      font-color: "#312E81"
       bold: true
     }
   }
@@ -42,7 +32,7 @@ classes: {
 }
 
 phase1: "Phase 1: Five-Shard Suite Orchestrator\nStatus: Completed [v0.3.0]" {
-  class: completed_phase
+  class: phase_done
 
   m1_1: "Milestone 1.1: Core Five-Shard Harness\n[FUNC-001]..[FUNC-005]\n[TECH-001]..[TECH-003]" {
     class: milestone_box
@@ -55,7 +45,7 @@ phase1: "Phase 1: Five-Shard Suite Orchestrator\nStatus: Completed [v0.3.0]" {
 }
 
 phase2: "Phase 2: Hybrid Classical-PQC Ceremonies\nStatus: Completed [v0.3.1]" {
-  class: completed_phase
+  class: phase_done
 
   m2_1: "Milestone 2.1: Hybrid X25519 + ML-KEM-768\n& Ed25519 + ML-DSA-65 CBOR Ceremony\n[FUNC-006], [TECH-005], [TECH-006]" {
     class: milestone_box
@@ -69,8 +59,8 @@ phase2: "Phase 2: Hybrid Classical-PQC Ceremonies\nStatus: Completed [v0.3.1]" {
 
 phase1 -> phase2: "Baseline v0.3.0 Gate Passed"
 
-phase3: "Phase 3: Distroless Runtime & CI Hardening\nStatus: Planned [v0.4.0]" {
-  class: planned_phase
+phase3: "Phase 3: Distroless Runtime & CI Hardening\nStatus: Completed [v0.4.0]" {
+  class: phase_done
 
   m3_1: "Milestone 3.1: Alpine Musl Static Build\n& Distroless Hummingbird UID 65532\n[FUNC-008], [TECH-005], [TECH-008]" {
     class: milestone_box

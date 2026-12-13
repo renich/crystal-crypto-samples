@@ -17,7 +17,7 @@ Building and Running
 .. code-block:: bash
 
    shards install
-   make all
+   make
    ./bin/crystal-crypto-samples
 
 Rootless Podman Container Execution

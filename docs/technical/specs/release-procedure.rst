@@ -16,8 +16,10 @@ Release Engineering Checklist
 
    .. code-block:: bash
 
+      make
+      make lint
       make check
-      make build
+      make doc-check
       make docs
       make pages
       make containers-build

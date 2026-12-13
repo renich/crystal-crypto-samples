@@ -79,22 +79,28 @@ The sample runner executes seven self-contained integration demonstrations:
 
 ## Build System Targets
 
-The repository includes a standard FHS-compliant `GNUmakefile`:
+The repository includes a GNU Coding Standards and FHS-compliant `GNUmakefile`:
 
 | Target | Description |
 | :--- | :--- |
-| `make all` | Runs static linters (`Ameba --all` & `Flaw`), spec suite, and builds binary |
-| `make build` | Compiles executable binary in `bin/crystal-crypto-samples` |
-| `make test` | Executes the complete Crystal spec suite (`crystal spec --error-trace`) |
-| `make lint` | Runs `crystal tool format --check`, `Ameba --all`, and `Flaw` SAST scanner |
+| `make` or `make all` | Compiles `bin/crystal-crypto-samples` via `build` without running specs or linters |
+| `make build` | Compiles the executable binary in `bin/crystal-crypto-samples` |
+| `make check` | Executes the complete Crystal spec suite per GNU standards |
+| `make test` | Convenience alias for `make check` |
+| `make lint` | Runs `crystal tool format --check`, `bin/ameba --all`, and `bin/flaw scan .` |
 | `make doc-check` | Validates all reStructuredText files with `crstlint` and `rstcheck` |
-| `make check` | Aggregates `lint`, `test`, and `doc-check` quality gates |
-| `make docs` | Generates Crystal API docs and Sphinx `dirhtml` documentation portal |
+| `make format` | Formats Crystal source and spec files via `crystal tool format src spec` |
+| `make docs` | Generates Crystal API docs in `docs/technical/api` and Sphinx `dirhtml` in `docs/build/dirhtml` |
+| `make pages` | Assembles rendered Sphinx `dirhtml` and Crystal API HTML into `public/` |
 | `make containers-build` | Builds rootless Podman container image from `containers/Containerfile` |
 | `make containers-run` | Runs containerized sample suite under rootless Podman |
-| `make install` | Installs binary and documentation to `$(DESTDIR)$(PREFIX)` |
-| `make clean` | Removes build artifacts and generated documentation |
-| `make distclean` | Removes all build outputs and installed shard dependencies |
+| `make install` | Installs binary and documentation into `$(DESTDIR)$(bindir)` and `$(DESTDIR)$(docdir)` |
+| `make install-strip` | Installs stripped binary and documentation into `$(DESTDIR)$(bindir)` and `$(DESTDIR)$(docdir)` |
+| `make uninstall` | Removes installed binary and documentation from `$(DESTDIR)` |
+| `make mostlyclean` | Removes generated documentation and intermediate caches while preserving `bin/` and `lib/` |
+| `make clean` | Removes built binaries and generated documentation while preserving `lib/` |
+| `make distclean` | Runs `clean` and removes `lib/`, `.shards/`, and `shard.lock` |
+| `make maintainer-clean` | Runs `distclean` and removes maintainer-regenerated artifacts |
 
 ---
 

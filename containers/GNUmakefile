@@ -19,7 +19,7 @@ build: ## Build rootless container image with Podman
 	$(PODMAN) build -t $(IMAGE_NAME) -f Containerfile ..
 
 run: ## Run containerized sample suite with Podman
-	$(PODMAN) run --rm --read-only --security-opt=no-new-privileges --cap-drop=ALL --userns=keep-id:uid=10001,gid=10001 --name $(CONTAINER_NAME) $(IMAGE_NAME)
+	$(PODMAN) run --rm --read-only --security-opt=no-new-privileges --cap-drop=ALL --tmpfs=/tmp:rw,noexec,nosuid,nodev,size=64m --userns=keep-id:uid=65532,gid=65532 --name $(CONTAINER_NAME) $(IMAGE_NAME)
 
 stop: ## Stop active container
 	$(PODMAN) stop -t 2 $(CONTAINER_NAME) 2>/dev/null || true

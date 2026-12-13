@@ -1,6 +1,6 @@
 # GNUmakefile for Sphinx Documentation Suite
-SHELL := /usr/bin/bash
-.SHELLFLAGS := -euo pipefail -c
+SHELL = /bin/sh
+.SHELLFLAGS := -ec
 .ONESHELL:
 .DELETE_ON_ERROR:
 .SUFFIXES:
@@ -12,6 +12,7 @@ SPHINXAUTOBUILD ?= sphinx-autobuild
 CRSTLINT ?= crstlint
 SOURCEDIR := .
 BUILDDIR := build/dirhtml
+DOCTREEDIR := build/doctrees
 
 .DEFAULT_GOAL := all
 
@@ -20,22 +21,20 @@ BUILDDIR := build/dirhtml
 all: dirhtml
 
 # Build clean directory HTML documentation using Sphinx dirhtml builder
-dirhtml: $(BUILDDIR)/index.html
-
-$(BUILDDIR)/index.html: $(shell find . -maxdepth 3 -path './build' -prune -o \( -name '*.rst' -o -name '*.py' \) -print 2>/dev/null)
+dirhtml:
 	@echo "==> Building Sphinx documentation with dirhtml builder..."
-	$(SPHINXBUILD) -b dirhtml "$(SOURCEDIR)" "$(BUILDDIR)"
-	@touch $@
+	rm -rf "$(BUILDDIR)"
+	$(SPHINXBUILD) -W -b dirhtml -d "$(DOCTREEDIR)" "$(SOURCEDIR)" "$(BUILDDIR)"
 
 # Alternative standard single-directory HTML builder target
 html:
 	@echo "==> Building Sphinx documentation with html builder..."
-	$(SPHINXBUILD) -b html "$(SOURCEDIR)" "build/html"
+	$(SPHINXBUILD) -W -b html -d "$(DOCTREEDIR)" "$(SOURCEDIR)" "build/html"
 
 # Development live-reload server using sphinx-autobuild
 dev:
 	@echo "==> Starting sphinx-autobuild live reload server..."
-	$(SPHINXAUTOBUILD) -b dirhtml "$(SOURCEDIR)" "$(BUILDDIR)"
+	$(SPHINXAUTOBUILD) -W -b dirhtml "$(SOURCEDIR)" "$(BUILDDIR)"
 
 # Lint documentation files using crstlint
 check:

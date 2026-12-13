@@ -31,7 +31,7 @@ Phase Summary
      - Hybrid ``X25519 + ML-KEM-768`` and ``Ed25519 + ML-DSA-65`` CBOR ceremony, D-Bus CTAP2 authenticator service, and rootless Podman Quadlet
      - ``[FUNC-006]``, ``[FUNC-007]``, ``[TECH-005]``, ``[TECH-006]``, ``[TECH-007]``
    * - :doc:`roadmaps/phase-3-hardening`
-     - Planned ``v0.4.0``
+     - Completed ``v0.4.0``
      - Alpine ``1.22.3`` static ``musl`` builder, distroless Project Hummingbird runtime with Quadlet UID ``65532``, pinned Alpine CI, and strict ``make pages`` Sphinx and Crystal API portal
      - ``[FUNC-008]``, ``[FUNC-009]``, ``[TECH-005]``, ``[TECH-008]``, ``[TECH-009]``
 

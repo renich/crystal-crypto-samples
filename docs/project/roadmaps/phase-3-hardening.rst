@@ -2,7 +2,7 @@
 Phase 3: Distroless Hummingbird Runtime and CI Portal
 =====================================================
 
-- **Status**: Planned for ``v0.4.0``
+- **Status**: Completed for ``v0.4.0``
 - **Target Scope**: ``[FUNC-008]``, ``[FUNC-009]``, ``[TECH-005]``, ``[TECH-008]``, ``[TECH-009]``
 
 Phase 3 Dependency Graph
@@ -20,7 +20,7 @@ Replace dynamic Fedora container layers with a static ``musl`` Crystal ``1.22.3`
 ``TASK-301`` Alpine 1.22.3 Static Musl Builder, Distroless Hummingbird Runtime, and Quadlet UID 65532 Alignment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Status**: Planned ``[ ]``
+* **Status**: Completed ``[x]``
 * **Fulfills**: ``[FUNC-008]``, ``[TECH-005]``, ``[TECH-008]``
 * **Blocked By**: Phase 2 ``TASK-204``
 * **Unblocks**: ``TASK-302``
@@ -34,7 +34,7 @@ Pin GitLab CI to Alpine Crystal ``1.22.3`` and assemble a warning-gated Sphinx a
 ``TASK-302`` Reproducible Alpine 1.22.3 CI Pinning and Strict Pages Portal Target
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Status**: Planned ``[ ]``
+* **Status**: Completed ``[x]``
 * **Fulfills**: ``[FUNC-009]``, ``[TECH-009]``
 * **Blocked By**: ``TASK-301``
 * **Unblocks**: Release ``v0.4.0``
